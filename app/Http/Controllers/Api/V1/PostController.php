@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\Post;
+use App\Http\Resources\V1\PostResources;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
@@ -15,7 +16,7 @@ class PostController extends Controller
      */
     public function index()
     {
-        //
+        return PostResources::collection(Post::latest()->paginate());
     }
 
     /**
@@ -37,7 +38,7 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
-        return $post;
+        return new PostResources($post);
     }
 
     /**
@@ -49,7 +50,6 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
-        //
     }
 
     /**
@@ -60,6 +60,7 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
-        //
+        $post->delete();
+        return response()->json(['message' => 'Post deleted successfully'], 204);
     }
 }
